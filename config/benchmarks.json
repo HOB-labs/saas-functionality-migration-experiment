@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.1.0-governed",
+  "benchmarks": [
+    {"id":"spring-petclinic","name":"Spring PetClinic","repository":"https://github.com/spring-projects/spring-petclinic.git","source_revision":"818c4136ea971c21674525f9053de0d9c7ad8cfe","toolchain":{"jdk":17,"build_tool":"maven wrapper"},"test_command":"./mvnw test","release_command":"git diff --check","verification_commands":{},"source_path_note":"Use workspaces/spring-petclinic. Add independent contract/regression/readiness commands before confirmatory claims."},
+    {"id":"jpetstore","name":"MyBatis JPetStore 6","repository":"https://github.com/mybatis/jpetstore-6.git","source_revision":"8ca39c33ed99af075d5260e366f596da131440bc","toolchain":{"jdk":21,"build_tool":"maven wrapper"},"test_command":"./mvnw test","release_command":"git diff --check","verification_commands":{},"source_path_note":"Use workspaces/jpetstore-6. Add independent contract/regression/readiness commands before confirmatory claims."},
+    {"id":"shopizer","name":"Shopizer","repository":"https://github.com/shopizer-ecommerce/shopizer.git","source_revision":"052d2ed3c026525329405cef433c0aca7dd2cee3","toolchain":{"jdk":11,"build_tool":"maven wrapper"},"test_command":"./mvnw test","release_command":"git diff --check","verification_commands":{},"source_path_note":"Use workspaces/shopizer. Add independent contract/regression/readiness commands before confirmatory claims."},
+    {"id":"apache-ofbiz","name":"Apache OFBiz","repository":"https://github.com/apache/ofbiz-framework.git","source_revision":"42819e5ae1d5339d3a204ac06b43e69d46a9c0ae","toolchain":{"jdk":17,"build_tool":"gradle wrapper or managed Gradle"},"test_command":"${FMEXP_GRADLE_BIN:-./gradlew} test","release_command":"git diff --check","verification_commands":{},"source_path_note":"Use $HOME/fmexp-benchmarks/ofbiz-framework; this path must not contain spaces. Add independent contract/regression/readiness commands before confirmatory claims."}
+  ]
+}

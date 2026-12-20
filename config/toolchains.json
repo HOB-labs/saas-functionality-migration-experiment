@@ -1,0 +1,9 @@
+{
+  "schema_version": "2.0.0-recovered",
+  "java": {
+    "11": {"vendor": "Eclipse Temurin", "major": 11, "used_by": ["shopizer"]},
+    "17": {"vendor": "Eclipse Temurin", "major": 17, "used_by": ["spring-petclinic", "apache-ofbiz"]},
+    "21": {"vendor": "Eclipse Temurin", "major": 21, "used_by": ["jpetstore"]}
+  },
+  "build_isolation": {"maven_local_repository": "per-run temporary cache", "gradle_user_home": "per-run temporary cache", "target_workspace": "standalone detached Git clone"}
+}

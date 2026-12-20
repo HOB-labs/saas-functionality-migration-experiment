@@ -1,0 +1,15 @@
+{
+  "api_base_env": "OPENAI_API_BASE",
+  "api_key_env": "OPENAI_API_KEY",
+  "configuration_approval_id": "PUBLIC_DEFAULT_TEMPLATE",
+  "display_name": "OpenAI",
+  "locked_at": null,
+  "max_output_tokens": 12000,
+  "model_id": "gpt-5-mini",
+  "model_snapshot": "User-configurable model identifier; not an authenticated vendor snapshot",
+  "profile": "openai",
+  "provider": "openai",
+  "reasoning_effort": "low",
+  "request_timeout_seconds": 90,
+  "schema_version": "2.0.0-recovered"
+}

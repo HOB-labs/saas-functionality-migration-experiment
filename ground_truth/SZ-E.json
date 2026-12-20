@@ -1,0 +1,25 @@
+{
+  "authorization_basis": "Study-selected ground truth retained for the Functionality Migration experiment; no per-run approval is required.",
+  "authorized_at": "2026-09-28T13:04:52.846778Z",
+  "benchmark_id": "shopizer",
+  "case_id": "SZ-E",
+  "functional_oracle": {
+    "api_ids": [
+      "SZ-A-CATEGORY"
+    ],
+    "assertion": "The migrated behavior must preserve the registered rule/API identifiers, subject to evidence collected at Stage 5.",
+    "rule_ids": [
+      "SZ-R-CATEGORY"
+    ]
+  },
+  "limits": [
+    "This oracle defines study scope; it does not assert that an AI-produced patch is correct before verification.",
+    "A Stage 5 PASS requires recorded controlled command evidence, not merely an AI claim."
+  ],
+  "manifest_type": "study_selected_functionality_oracle",
+  "schema_version": "2.0.0-recovered",
+  "source_locators": [
+    "sm-core/src/main/java/com/salesmanager/core/business/services/catalog/category/CategoryService.java"
+  ],
+  "status": "STUDY_AUTHORIZED"
+}

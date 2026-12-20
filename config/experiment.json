@@ -1,0 +1,63 @@
+{
+  "schema_version": "2.1.0-governed",
+  "study_id": "EGFM-FUNCTIONALITY-2026",
+  "study_title": "Evidence-Governed Functionality Migration",
+  "lifecycle": [
+    "discover_and_assess",
+    "recover_and_plan",
+    "prepare",
+    "transform_and_integrate",
+    "verify",
+    "release_observe_improve"
+  ],
+  "conditions": {
+    "AI_ONLY": {
+      "description": "Research control: the locked AI records stage and gate decisions without human intervention. It is not production release authority."
+    },
+    "AI_HITL": {
+      "human_review_threshold": 0.85,
+      "mandatory_review_stages": ["discover_and_assess", "recover_and_plan", "verify", "release_observe_improve"],
+      "description": "Human review is required after discover_and_assess, recover_and_plan, verify, and release_observe_improve; below the locked confidence threshold; on BLOCK/REWORK; and after provider, plan-validation, or migration-action failure. Failed-stage review includes a current-attempt evidence pack and explicit recovery proposal. RETRY/REWORK persists immutable retry context and invokes a fresh bounded attempt of only the failed stage; a new low-confidence, BLOCK, or REWORK plan opens another review. Prior attempts remain reference-only, with at most five retries per case."
+    }
+  },
+  "decision_policy": {
+    "allowed_reviewer_roles": [
+      "migration-reviewer"
+    ],
+    "require_nonempty_trace_links": true,
+    "final_release_human_authority_required": true,
+    "approval_binds_exact_plan": true
+  },
+  "assurance_policy": {
+    "types": ["functional_test", "contract_test", "regression_test", "release_readiness"],
+    "required_types": ["functional_test"],
+    "shared_suite_fallback_allowed_for": ["functional_test"],
+    "full_lifecycle_requires_all_types": true,
+    "description": "A shared benchmark suite may be used only as a labelled functional-test fallback. Missing contract, regression, or readiness commands are recorded as NOT_MEASURED and are never duplicated as passes."
+  },
+  "reliability_policy": {
+    "provider_transport_attempts": 3,
+    "max_structured_output_retries": 2,
+    "max_diff_retries": 2,
+    "max_case_retries": 5,
+    "policy": "A run receives one initial structured plan and at most two complete technical replacements. Stage 4 receives one initial diff and at most two bounded corrections. Retries never relax source scope, patch controls, gates, or the AI_HITL threshold."
+  },
+  "source_context_policy": {
+    "max_excerpt_bytes": 48000,
+    "distribution": "Each registered case source file receives an equal portion of the case-level cap. Full-file and excerpt SHA-256 hashes are retained."
+  },
+  "model_policy": {
+    "structured_output_schema": "functionality-migration-stage-plan-v1",
+    "gemini_structured_output_thinking_budget": 0,
+    "openai_reasoning_effort": "low",
+    "openai_connection_reasoning_effort": "minimal"
+  },
+  "replication_plan": {
+    "pilot_replicates_per_benchmark_case_condition": 5,
+    "confirmatory_min_replicates": 20,
+    "confirmatory_max_replicates": 30,
+    "pairing_rule": "Keep benchmark, case, condition comparison, replicate, base seed, source revision, prompt bundle, and controlled configuration fixed when comparing providers or conditions."
+  },
+  "terminal_outcomes": ["COMPLETED", "FAILED", "BLOCKED", "INCOMPLETE", "CANCELLED"],
+  "stage_outcomes": ["PASS", "FAIL", "BLOCKED", "NOT_MEASURED"]
+}

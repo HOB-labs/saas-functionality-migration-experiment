@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema_version", "benchmarks"],
+  "properties": {
+    "benchmarks": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "repository", "source_revision", "toolchain", "test_command"],
+        "properties": {
+          "verification_commands": {
+            "type": "object",
+            "properties": {
+              "functional_test": {"type":"string", "minLength":1},
+              "contract_test": {"type":"string", "minLength":1},
+              "regression_test": {"type":"string", "minLength":1},
+              "release_readiness": {"type":"string", "minLength":1}
+            },
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}
